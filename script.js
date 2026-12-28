@@ -1,113 +1,128 @@
-// ================= PENGATURAN ROHMAT =================
-// Ganti nomor di bawah dengan nomor WhatsApp Rohmat.
-// Gunakan kode negara tanpa tanda +, spasi, atau angka 0 di depan.
-// Contoh Indonesia: 6281234567890
-const NOMOR_WA_ROHMAT = "628xxxxxxxxxx";
-// ======================================================
 
-const $ = (selector) => document.querySelector(selector);
-const gate = $("#gate");
-const surprise = $("#surprise");
-const dateInput = $("#anniversary");
+const TANGGAL_JADIAN = "2026-08-28";
+const NOMOR_WHATSAPP = "6285869443918";
+
+const welcome = document.getElementById("welcome");
+const content = document.getElementById("content");
+const openButton = document.getElementById("openButton");
+const replayButton = document.getElementById("replayButton");
+const dayCounter = document.getElementById("dayCounter");
+const messageElement = document.getElementById("changingMessage");
+const messageButton = document.getElementById("messageButton");
+const giftResult = document.getElementById("giftResult");
+
 const messages = [
-  "Iftah, semoga kamu selalu punya alasan untuk tersenyum, bahkan di hari yang terasa melelahkan. 🌷",
-  "Hal sederhana bisa terasa istimewa ketika dijalani dengan hati yang tulus. Terima kasih sudah hadir dalam cerita ini. 💗",
-  "Jangan lupa bangga pada dirimu sendiri. Kamu sudah berusaha sejauh ini, dan itu berarti. ✨",
-  "Semoga langkahmu selalu dimudahkan, harimu dipenuhi kebaikan, dan impianmu satu per satu menemukan jalannya. 🌙",
-  "Kalau hari ini belum sempurna, tidak apa-apa. Semoga besok membawa kabar baik dan senyum yang lebih lebar. 🌸",
-  "Satu pesan kecil dari Rohmat: tetap jadi Iftah yang ceria, baik hati, dan terus bertumbuh. 💞",
-  "Terima kasih untuk setiap cerita, tawa, dan momen sederhana yang layak dikenang. 🫶"
+  "Semoga hari-harimu selalu dipenuhi kebahagiaan. 💗",
+  "Terima kasih sudah menjadi bagian dari cerita yang istimewa. 🌷",
+  "Semoga kita selalu bisa saling memahami dan menghargai. 💞",
+  "Jangan lupa tersenyum dan tetap semangat menjalani hari. ✨",
+  "Semoga setiap langkah kita membawa kebaikan. ❤️",
+  "Hal sederhana pun bisa menjadi kenangan yang berharga. 🌸"
 ];
-const gifts = [
-  "Hadiah pertama: satu doa baik, semoga Iftah selalu diberi kesehatan dan kebahagiaan. 🎀",
-  "Hadiah kedua: satu pengingat, kamu berharga dan pantas mendapatkan hal-hal baik. 🎁",
-  "Hadiah ketiga: satu janji kecil dari halaman ini—akan selalu ada pesan baik untuk dibaca ulang. 💝"
-];
+
+const gifts = {
+  1: "🎁 Hadiah pertama: Semoga kebahagiaan selalu menyertai setiap langkahmu!",
+  2: "🎀 Hadiah kedua: Semoga semua harapan baikmu perlahan menjadi kenyataan!",
+  3: "💝 Hadiah ketiga: Sebuah doa agar kita selalu menjaga kejujuran dan saling menghargai."
+};
+
 let messageIndex = 0;
 
-function showToast(text) {
-  const toast = $("#toast");
-  toast.textContent = text;
-  toast.classList.add("show");
-  setTimeout(() => toast.classList.remove("show"), 2600);
+function hitungHari() {
+  const awal = new Date(TANGGAL_JADIAN + "T00:00:00");
+  const sekarang = new Date();
+
+  const hariIni = new Date(
+    sekarang.getFullYear(),
+    sekarang.getMonth(),
+    sekarang.getDate()
+  );
+
+  const selisih = hariIni.getTime() - awal.getTime();
+  const jumlahHari = Math.floor(selisih / 86400000);
+
+  dayCounter.textContent = Math.max(0, jumlahHari);
 }
 
-function formatDate(date) {
-  return new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "long", year: "numeric" }).format(date);
+function bukaKejutan() {
+  welcome.classList.add("hidden");
+  content.classList.remove("hidden");
+
+  hitungHari();
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
 }
 
-$("#openBtn").addEventListener("click", () => {
-  const value = dateInput.value;
-  if (!value) {
-    showToast("Masukkan tanggal jadian kalian dulu, ya 💗");
-    dateInput.focus();
-    return;
-  }
-  const start = new Date(value + "T00:00:00");
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  if (Number.isNaN(start.getTime()) || start > today) {
-    showToast("Periksa lagi tanggalnya, ya. 🌷");
-    return;
-  }
-  const days = Math.floor((today - start) / 86400000);
-  $("#sinceDate").textContent = formatDate(start);
-  $("#daysCount").textContent = `${days.toLocaleString("id-ID")} hari penuh cerita`;
-  gate.classList.add("hidden");
-  surprise.classList.remove("hidden");
-  createHearts(22);
-  showToast("Kejutannya terbuka! Semoga Iftah tersenyum 💞");
+openButton.addEventListener("click", bukaKejutan);
+
+replayButton.addEventListener("click", () => {
+  content.classList.add("hidden");
+  welcome.classList.remove("hidden");
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
 });
 
-$("#nextMessage").addEventListener("click", () => {
+messageButton.addEventListener("click", () => {
   messageIndex = (messageIndex + 1) % messages.length;
-  $("#randomMessage").textContent = messages[messageIndex];
-  createHearts(5);
+
+  messageElement.style.opacity = 0;
+
+  setTimeout(() => {
+    messageElement.textContent = messages[messageIndex];
+    messageElement.style.opacity = 1;
+  }, 200);
 });
 
-document.querySelectorAll(".gift").forEach((button) => {
+document.querySelectorAll(".gift").forEach(button => {
   button.addEventListener("click", () => {
-    const index = Number(button.dataset.gift);
-    $("#giftResult").textContent = gifts[index];
-    button.textContent = "💖";
-    button.disabled = true;
+    const nomorHadiah = button.dataset.gift;
+    giftResult.textContent = gifts[nomorHadiah];
+
+    document.querySelectorAll(".gift").forEach(item => {
+      item.style.outline = "none";
+    });
+
+    button.style.outline = "3px solid #ff91b2";
   });
 });
 
-$("#replay").addEventListener("click", () => {
-  surprise.classList.add("hidden");
-  gate.classList.remove("hidden");
-  dateInput.value = "";
-  document.querySelectorAll(".gift").forEach((button, i) => {
-    button.disabled = false;
-    button.textContent = ["🎀", "🎁", "💝"][i];
-  });
-  $("#giftResult").textContent = "";
+function buatHati() {
+  const hearts = document.getElementById("hearts");
+  const heart = document.createElement("span");
+
+  const pilihan = ["❤️", "💗", "💕", "💖", "🌸"];
+
+  heart.className = "floating-heart";
+  heart.textContent = pilihan[
+    Math.floor(Math.random() * pilihan.length)
+  ];
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (15 + Math.random() * 22) + "px";
+  heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+  hearts.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 11000);
+}
+
+setInterval(buatHati, 650);
+
+// Pastikan nomor WhatsApp tetap menggunakan format internasional.
+document.querySelectorAll(".whatsapp-button").forEach(link => {
+  link.href =
+    "https://wa.me/" +
+    NOMOR_WHATSAPP +
+    "?text=" +
+    encodeURIComponent(
+      "Assalamualaikum Rohmat, aku sudah membuka kejutanmu 💗"
+    );
 });
 
-const waLink = $("#waLink");
-if (/^62\d{8,15}$/.test(NOMOR_WA_ROHMAT)) {
-  const text = encodeURIComponent("Hai Rohmat! Aku sudah membuka kejutan kecilmu. Terima kasih untuk pesan manisnya 💗");
-  waLink.href = `https://wa.me/${NOMOR_WA_ROHMAT}?text=${text}`;
-} else {
-  waLink.addEventListener("click", (event) => {
-    event.preventDefault();
-    showToast("Rohmat perlu mengisi nomor WhatsApp di file script.js dulu.");
-  });
-}
-
-function createHearts(count = 1) {
-  const holder = $(".hearts");
-  const symbols = ["💗", "💕", "💖", "♡", "💘"];
-  for (let i = 0; i < count; i++) {
-    const heart = document.createElement("span");
-    heart.className = "float-heart";
-    heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-    heart.style.left = `${Math.random() * 100}%`;
-    heart.style.fontSize = `${14 + Math.random() * 22}px`;
-    heart.style.animationDuration = `${5 + Math.random() * 5}s`;
-    holder.appendChild(heart);
-    heart.addEventListener("animationend", () => heart.remove());
-  }
-}
-setInterval(() => createHearts(2), 1300);
+hitungHari();
