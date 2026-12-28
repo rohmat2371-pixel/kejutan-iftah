@@ -1,66 +1,118 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#ff6f9f">
-  <title>Kejutan Kecil untuk Iftah 💗</title>
+  <meta name="theme-color" content="#ff719a">
+  <title>Kejutan Khusus Rohmat ❤️ Iftah</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="hearts" aria-hidden="true"></div>
-  <main class="shell">
-    <section class="intro-card" id="gate">
-      <div class="tiny-label">✦ SEBUAH KEJUTAN KECIL ✦</div>
-      <div class="big-heart">💗</div>
-      <h1>Hai, Iftah!</h1>
-      <p class="subtitle">Ada sesuatu yang disiapkan khusus untukmu.<br>Siap membuka kejutan dari Rohmat?</p>
-      <label for="anniversary">Masukkan tanggal jadian kita</label>
-      <input id="anniversary" type="date" autocomplete="off">
-      <button id="openBtn" class="primary">Buka kejutan ✨</button>
-      <p class="hint" id="hint">Petunjuk: masukkan tanggal yang punya cerita spesial.</p>
+
+  <div class="hearts" id="hearts"></div>
+
+  <main class="container">
+    <section class="welcome-card" id="welcome">
+      <div class="top-heart">💗</div>
+      <p class="small-title">A SPECIAL SURPRISE FOR</p>
+      <h1>Iftahiyaturrohmaniyah</h1>
+      <p class="subtitle">Ada sesuatu yang ingin Rohmat sampaikan...</p>
+      <div class="date-label">
+        Hari istimewa kita<br>
+        <strong>28 Agustus 2026</strong>
+      </div>
+      <button class="main-button" id="openButton">
+        Buka Kejutan ❤️
+      </button>
+      <p class="footer-small">Dibuat dengan penuh ketulusan oleh Rohmat</p>
     </section>
 
-    <section class="surprise hidden" id="surprise">
-      <div class="sparkle">✦ ✧ ✦</div>
-      <p class="eyebrow">UNTUK IFTAHIYATURROHMANIYAH</p>
-      <h1 class="headline">Senyummu adalah<br><span>kejutan terbaik.</span></h1>
-      <p class="from">Dengan hangat, dari Rohmat 💌</p>
-
-      <article class="letter">
-        <div class="letter-top">💌 PESAN KECIL UNTUKMU</div>
-        <p id="mainMessage">Iftah, semoga hari ini membawa banyak alasan untuk tersenyum. Terima kasih sudah menjadi bagian dari cerita yang begitu berarti.</p>
-        <div class="signature">— Rohmat</div>
-      </article>
-
-      <div class="counter-card">
-        <span class="counter-icon">🗓️</span>
-        <div><small>Sudah melewati banyak hari sejak</small><strong id="sinceDate">—</strong><strong id="daysCount">— hari penuh cerita</strong></div>
+    <section class="content hidden" id="content">
+      <div class="hero">
+        <div class="big-heart">💖</div>
+        <p class="small-title">A LITTLE SURPRISE</p>
+        <h1>Hai, Iftah!</h1>
+        <p class="subtitle">Selamat datang di halaman kecil penuh cerita kita.</p>
       </div>
 
-      <section class="message-box">
-        <div class="section-heading">Pesan manis khusus buat Iftah</div>
-        <p id="randomMessage">Kamu punya cara sendiri untuk membuat hari biasa terasa istimewa. 🌷</p>
-        <button class="secondary" id="nextMessage">Pesan berikutnya 💞</button>
+      <section class="card">
+        <h2>💞 Perjalanan Kita</h2>
+        <p class="muted">Sejak tanggal 28 Agustus 2026</p>
+        <div class="counter" id="dayCounter">0</div>
+        <p class="muted">Hari telah berlalu bersama cerita kita.</p>
+        <div class="date-detail">28 Agustus 2026</div>
       </section>
 
-      <section class="mini-game">
-        <div class="section-heading">Pilih satu hadiah kejutan 🎁</div>
-        <p class="muted">Pilih kotak yang paling menarik perhatianmu.</p>
-        <div class="gift-row">
-          <button class="gift" data-gift="0" aria-label="Hadiah satu">🎀</button>
-          <button class="gift" data-gift="1" aria-label="Hadiah dua">🎁</button>
-          <button class="gift" data-gift="2" aria-label="Hadiah tiga">💝</button>
+      <section class="card">
+        <h2>💌 Pesan Untuk Iftah</h2>
+        <p class="message" id="changingMessage">
+          Semoga hari-harimu selalu dipenuhi kebahagiaan.
+        </p>
+        <button class="secondary-button" id="messageButton">
+          Pesan Berikutnya ✨
+        </button>
+      </section>
+
+      <section class="card">
+        <h2>🎁 Ada Hadiah Kecil!</h2>
+        <p class="muted">Pilih salah satu kotak di bawah ini.</p>
+        <div class="gift-grid">
+          <button class="gift" data-gift="1">🎁<span>Hadiah 1</span></button>
+          <button class="gift" data-gift="2">🎀<span>Hadiah 2</span></button>
+          <button class="gift" data-gift="3">💝<span>Hadiah 3</span></button>
         </div>
-        <p id="giftResult" class="gift-result" aria-live="polite"></p>
+        <p id="giftResult" class="gift-result"></p>
       </section>
 
-      <a class="wa-button" id="waLink" href="#" target="_blank" rel="noopener">💬 Kirim pesan ke Rohmat di WhatsApp</a>
-      <p class="footer-note">Dibuat dengan banyak doa baik dan sedikit taburan hati. 💗</p>
-      <button class="replay" id="replay">Lihat dari awal ↺</button>
+      <section class="card letter-card">
+        <h2>💗 Surat Dari Rohmat</h2>
+        <div class="letter">
+          <p>Untuk Iftahiyaturrohmaniyah,</p>
+          <p>
+            Terima kasih sudah menjadi bagian dari cerita yang
+            istimewa. Sejak 28 Agustus 2026, ada banyak hal yang
+            bisa kita pelajari dan kenang bersama.
+          </p>
+          <p>
+            Semoga kita selalu bisa saling menghargai, saling
+            mendukung, menjaga kepercayaan, dan belajar menjadi
+            pribadi yang lebih baik.
+          </p>
+          <p>
+            Tidak harus selalu sempurna. Yang penting kita
+            berusaha menjaga komunikasi, kejujuran, dan ketulusan.
+          </p>
+          <p class="signature">
+            Dengan tulus,<br>
+            <strong>Rohmat ❤️</strong>
+          </p>
+        </div>
+      </section>
+
+      <section class="card contact-card">
+        <h2>📱 Hubungi Rohmat</h2>
+        <p class="muted">Ada cerita yang ingin disampaikan? Kirim pesan melalui WhatsApp.</p>
+        <a
+          class="whatsapp-button"
+          href="https://wa.me/6285869443918?text=Assalamualaikum%20Rohmat%2C%20aku%20sudah%20membuka%20kejutanmu%20%F0%9F%92%97"
+          target="_blank"
+          rel="noopener noreferrer">
+          💬 Kirim Pesan WhatsApp
+        </a>
+      </section>
+
+      <button class="replay-button" id="replayButton">
+        ↻ Buka Ulang Kejutan
+      </button>
     </section>
+
+    <footer>
+      <p>Made with ❤️ by Rohmat</p>
+      <p>28 Agustus 2026</p>
+    </footer>
   </main>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
   <script src="script.js"></script>
 </body>
 </html>
